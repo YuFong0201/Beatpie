@@ -1,0 +1,44 @@
+{
+  "name": "節奏派 BeatPie Studio",
+  "short_name": "節奏派",
+  "description": "面向國小學生的圖形化節奏音樂創作軟體",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EAE8E3",
+  "theme_color": "#FF4D00",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/x-beatpie": [".beatpie"]
+      },
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+        {
+          "src": "./icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ]
+}
