@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { isTauri } from '@tauri-apps/api/core';
 import { audioEngine } from './audio/audioEngine';
 import { ConcentricRhythmPie } from './components/ConcentricRhythmPie';
+import { DesktopTitleBar } from './components/DesktopTitleBar';
 import { DynamicPianoRoll } from './components/DynamicPianoRoll';
 import { SongTimelineStrip } from './components/SongTimelineStrip';
 import { StartOverlay } from './components/StartOverlay';
@@ -55,6 +57,7 @@ function ChassisScrew({ className }: { className: string }) {
 
 export function App() {
   const { t } = useI18n();
+  const inTauri = isTauri();
   const isMobilePortrait = useMobilePortrait();
   const [mobileTab, setMobileTab] = useState<'pie' | 'roll'>('pie');
   const setTimelineExpanded = useProjectStore((s) => s.setTimelineExpanded);
@@ -198,19 +201,26 @@ export function App() {
     <div
       data-testid="hardware-chassis"
       data-layout={isMobilePortrait ? 'mobile-portrait' : 'landscape'}
-      className="op-chassis relative w-screen h-dvh flex flex-col select-none overflow-hidden"
+      className={`op-chassis relative w-screen h-dvh flex flex-col select-none overflow-hidden ${
+        inTauri ? 'ring-1 ring-inset ring-[#B8B4A8]' : ''
+      }`}
     >
       {/* Minimalist industrial chassis corner screws (hidden on narrow mobile portrait) */}
       {!isMobilePortrait && (
         <>
-          <ChassisScrew className="fixed top-1.5 left-1.5 z-30" />
-          <ChassisScrew className="fixed top-1.5 right-1.5 z-30" />
+          <ChassisScrew
+            className={`fixed left-1.5 z-30 ${inTauri ? 'top-[38px]' : 'top-1.5'}`}
+          />
+          <ChassisScrew
+            className={`fixed right-1.5 z-30 ${inTauri ? 'top-[38px]' : 'top-1.5'}`}
+          />
           <ChassisScrew className="fixed bottom-1.5 left-1.5 z-30" />
           <ChassisScrew className="fixed bottom-1.5 right-1.5 z-30" />
         </>
       )}
 
       <StartOverlay />
+      <DesktopTitleBar />
       <TopControlBar />
       <SongTimelineStrip />
 
