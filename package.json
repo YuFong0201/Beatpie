@@ -1,0 +1,44 @@
+{
+  "name": "beatpie-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "節奏派 (BeatPie Studio) - 面向國小學生的圖形化節奏音樂創作軟體",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "gsap": "^3.12.7",
+    "lucide-react": "^0.475.0",
+    "pixi.js": "^8.8.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "smplr": "^0.16.4",
+    "tone": "^15.1.22",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@playwright/test": "^1.50.1",
+    "@tailwindcss/vite": "^4.0.9",
+    "@tauri-apps/cli": "^2.2.7",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^3.0.7",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

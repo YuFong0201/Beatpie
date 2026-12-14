@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  --bg-chassis: #EAE8E3;
+  --bg-recessed: #DCD9D0;
+  --surface-keycap: #F5F4F0;
+  --keycap-edge: #B8B4A8;
+  --accent-primary: #FF4D00;
+  --accent-primary-edge: #B83700;
+  --ink-carbon: #1C1C1E;
+  --grid-dot: #9E9A8F;
+  --oled-bg: #1C1C1E;
+  --oled-text: #FF4D00;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--bg-chassis);
+    color: var(--ink-carbon);
+    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', 'Space Grotesk', 'Cascadia Mono', 'SF Mono', Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Matte warm stone hardware chassis */
+.op-chassis {
+  background-color: var(--bg-chassis);
+  color: var(--ink-carbon);
+}
+
+/* Recessed acoustic & sequencer bays */
+.op-recessed {
+  background-color: var(--bg-recessed);
+  box-shadow: inset 0 2px 6px rgba(28, 28, 30, 0.14);
+}
+
+/* Physical ivory matte keycap with 3px bottom lip & 2px tactile press */
+.op-keycap {
+  background-color: var(--surface-keycap);
+  color: var(--ink-carbon);
+  box-shadow:
+    0 3px 0 var(--keycap-edge),
+    0 4px 8px rgba(28, 28, 30, 0.08);
+  transition: transform 70ms ease, box-shadow 70ms ease, background-color 120ms ease;
+}
+
+.op-keycap:active,
+.op-keycap[data-pressed='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 var(--keycap-edge),
+    0 1px 3px rgba(28, 28, 30, 0.1);
+}
+
+/* International Safety Orange primary physical button */
+.op-keycap-orange {
+  background-color: var(--accent-primary);
+  color: var(--surface-keycap);
+  box-shadow:
+    0 4px 0 var(--accent-primary-edge),
+    0 6px 14px rgba(255, 77, 0, 0.25);
+  transition: transform 70ms ease, box-shadow 70ms ease;
+}
+
+.op-keycap-orange:active,
+.op-keycap-orange[data-pressed='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 var(--accent-primary-edge),
+    0 2px 6px rgba(255, 77, 0, 0.22);
+}
+
+/* Mobile portrait unified 3px bottom lip so Play aligns with Stop/OLED/Save/Settings */
+.op-keycap-orange-compact {
+  box-shadow:
+    0 3px 0 var(--accent-primary-edge),
+    0 4px 8px rgba(255, 77, 0, 0.22);
+}
+
+.op-keycap-orange-compact:active,
+.op-keycap-orange-compact[data-pressed='true'] {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 var(--accent-primary-edge),
+    0 1px 3px rgba(255, 77, 0, 0.2);
+}
+
+/* Micro OLED synthesizer display */
+.op-oled {
+  background-color: var(--oled-bg);
+  color: var(--oled-text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+/* Mobile clickable OLED BPM screen with matching 3px hardware bottom lip */
+.op-oled-keycap {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 3px 0 #0A0A0C,
+    0 4px 8px rgba(28, 28, 30, 0.14);
+  transition: transform 70ms ease, box-shadow 70ms ease;
+}
+
+.op-oled-keycap:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 1px 0 #0A0A0C,
+    0 1px 3px rgba(28, 28, 30, 0.12);
+}
+
+/* Hardware fader slider */
+input[type='range'].op-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].op-fader::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #BDB9AD;
+  box-shadow: inset 0 1px 3px rgba(28, 28, 30, 0.35);
+}
+
+input[type='range'].op-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 5px;
+  background: var(--surface-keycap);
+  border: 1.5px solid var(--ink-carbon);
+  box-shadow: 0 2px 0 var(--keycap-edge);
+}
+
+input[type='range'].op-fader::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #BDB9AD;
+  box-shadow: inset 0 1px 3px rgba(28, 28, 30, 0.35);
+}
+
+input[type='range'].op-fader::-moz-range-thumb {
+  width: 22px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--surface-keycap);
+  border: 1.5px solid var(--ink-carbon);
+  box-shadow: 0 2px 0 var(--keycap-edge);
+}
+
+/* Hide native browser scrollbars cleanly so custom hardware scrollbar is used */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mandatory anti-accidental-touch rules for tablet canvas & piano roll (AGENT.md §3) */
+.touch-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

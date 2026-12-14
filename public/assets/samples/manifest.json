@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "description": "Local compressed sample packs (.ogg / .m4a, every 3 semitones) for smplr. Set enabled=true and populate buffers when local sample files are added.",
+  "instruments": {
+    "marimba": {
+      "enabled": false,
+      "source": "VSCO 2 Community Edition",
+      "baseUrl": "./assets/samples/marimba/",
+      "buffers": {}
+    },
+    "piano": {
+      "enabled": false,
+      "source": "Salamander Grand Piano",
+      "baseUrl": "./assets/samples/piano/",
+      "buffers": {}
+    },
+    "bass": {
+      "enabled": false,
+      "source": "VSCO 2 Community Edition",
+      "baseUrl": "./assets/samples/bass/",
+      "buffers": {}
+    },
+    "drums": {
+      "enabled": false,
+      "source": "VSCO 2 Community Edition",
+      "baseUrl": "./assets/samples/drums/",
+      "buffers": {}
+    }
+  }
+}

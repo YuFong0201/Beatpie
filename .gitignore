@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Testing
+coverage
+playwright-report
+test-results
+
+# Tauri / Rust
+src-tauri/target
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Project demos & AI/dev notes
+*.beatpie
+public/assets/samples/README.md
+.claude/
+.cursor/
+.gemini/
+AGENTS.md
+CLAUDE.md
